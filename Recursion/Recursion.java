@@ -1,3 +1,5 @@
+import java.util.ArrayList;
+
 public class Recursion {
 
 	// Prints the value of every node in the singly linked list with the given head,
@@ -45,8 +47,16 @@ public class Recursion {
 	// {1,2}, {2,3}, {3,4}, {1,2,3}, {1,2,4}, {1,3,4}, {1,2,3,4}
 	// Precondition: n > 0
 	public static long countNonConsecutiveSubsets(int n) {
-		int length = String.valueOf(n).length();
+		if (n == 2) {
+			return 3;
+		} else if (n == 1) {
+			return 2;
+		}
 		
+		long a = countNonConsecutiveSubsets(n - 1);
+		long b = countNonConsecutiveSubsets(n - 2);
+
+		return a + b;
 	}
 
 	// A kid at the bottom of the stairs can jump up 1, 2, or 3 stairs at a time.
@@ -54,7 +64,19 @@ public class Recursion {
 	// Jumping 1-1-2 is considered different than jumping 1-2-1
 	// Precondition: n > 0
 	public static long countWaysToJumpUpStairs(int n) {
+		if (n == 1) {
+			return 1;
+		} else if (n == 2) {
+			return 2;
+		} else if (n == 3) {
+			return 4;
+		}
 
+		long a = countWaysToJumpUpStairs(n - 1);
+		long b = countWaysToJumpUpStairs(n - 2);
+		long c = countWaysToJumpUpStairs(n - 3);
+
+		return a + b + c;
 	}
 
 	// --------------------------------------------------------------------
@@ -72,7 +94,22 @@ public class Recursion {
 	// Order is your choice
 	// Precondition: String str has NO repeated characters
 	public static void printSubsets(String str) {
+		findSubsets("", str);
+	}
 
+	// helper method:
+	// * prints all possible subsets given what has already been added to the subset
+	// * parameters: chosen (what's already added to the subset), remaining (what still needs to be added to the subset or not)
+
+	public static void findSubsets(String chosen, String remaining) {
+		if (remaining.length() == 0) {
+			System.out.println(chosen);
+			return;
+		}
+
+		String newRemaining = remaining.substring(1);
+		findSubsets(chosen + remaining.charAt(0), newRemaining);
+		findSubsets(chosen, newRemaining);
 	}
 
 	// List contains a single String to start.
@@ -82,13 +119,67 @@ public class Recursion {
 	// Order is your choice
 	// Precondition: 	String str has no repeated characters
 	public static void printPermutations(String str) {
+		ArrayList<Character> everyLetter = new ArrayList<Character>();
 
+		for (int i = 0; i < str.length(); i++) {
+			everyLetter.add(str.charAt(i));
+		}
+
+		findPermutations("", everyLetter);
+	}
+
+	public static void findPermutations(String result, ArrayList<Character> availableLetters) {
+		if (availableLetters.size() == 0) {
+			System.out.println(result);
+			return;
+		}
+
+		// for (int i = 0; i < availableLetters.size(); i++) {
+		// 	ArrayList<Character> newAvailableLetters = availableLetters;
+		// 	String newResult = result + newAvailableLetters.remove(i);
+		// 	findPermutations(newResult, newAvailableLetters);
+		// }
+
+		for (Character letter : availableLetters) {
+			ArrayList<Character> newAvailableLetters = availableLetters;
+			newAvailableLetters.remove(letter);
+			String newResult = result + letter;
+			findPermutations(newResult, newAvailableLetters);
+		}
 	}
 
 	// Performs a mergeSort on the given array of ints
 	// Precondition: There are NO duplicates!!!
 	public static void mergeSort(int[] ints) {
+		
+	}
 
+	public static int[] combineSortedArrays(int[] a, int[] b) {
+		int[] sorted = new int[a.length + b.length];
+		int aPosition = 0;
+		int bPosition = 0;
+
+		for (int i = 0; i < sorted.length; i++) {
+			if (aPosition == a.length) {
+				sorted[i] = b[bPosition];
+			} else if (bPosition == b.length) {
+				sorted[i] = a[aPosition];
+			} else if (a[aPosition] < b[bPosition]) {
+				sorted[i] = a[aPosition];
+				aPosition++;
+			} else if (b[bPosition] < a[aPosition]) {
+				sorted[i] = b[bPosition];
+				bPosition++;
+			} else {
+				sorted[i] = a[aPosition];
+				aPosition++;
+				i++;
+				sorted[i] = b[bPosition];
+				bPosition++;
+			}
+		}
+
+		return sorted;
 	}
 
 	// Performs a quickSort on the given array of ints
@@ -104,7 +195,7 @@ public class Recursion {
 	// All disks must end on tower 2.
 	// Precondition: All disks start on tower 0
 	public static void solveHanoi(int startingDisks) {
-
+		
 	}
 
 	// You are partaking in a scavenger hunt!
@@ -127,7 +218,7 @@ public class Recursion {
 	// Then the best possible result is getting the item at time 3 and the one at
 	// time 9 for a total of 20 points, so it would return 20.
 	public static int scavHunt(int[] times, int[] points) {
-
+		return 0;
 	}
 
 }
